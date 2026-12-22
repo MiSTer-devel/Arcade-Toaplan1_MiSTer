@@ -1,0 +1,93 @@
+# Core: va7deo/Arcade-ZeroWing_MiSTer a6f4292 (local copy), Arcade-Toaplan1 changes logged in DEV_NOTES
+set_global_assignment -name SDC_FILE Arcade-Toaplan1.sdc
+# Save states: MiSTer-devel/Arcade-TaitoF2_MiSTer rtl/ @ 9438df98f1ea826c5398db43587992def0124603 (Martin Donlon, GPL-2.0),
+# unmodified except savestates.sv (280 system_consts::SS_DDR_BASE; save_state_data check ports) and memory_stream.sv
+# (zero length written first; read-pass slot checks);
+# core-side system_consts.sv and t1_ss.sv (save sequencer, after TaitoF2 rtl/F2.sv); ahead of the top's default_nettype none
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/savestate/system_consts.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/savestate/ddram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/savestate/savestates.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/savestate/memory_stream.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/savestate/savestate_ui.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/t1_ss.sv
+# High scores (Phase 7.2): core-side rtl/hiscore.sv; pattern MiSTer-devel Arcade-RaizingMD_MiSTer b718fb0, Arcade-IGSPGM_MiSTer 6f757e4,
+# config format JimmyStones/Hiscores_MiSTer 31789f3, MAME plugins/hiscore and hiscore.dat 2836416
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/hiscore.sv
+set_global_assignment -name SYSTEMVERILOG_FILE Arcade-Toaplan1.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/chip_select.v
+set_global_assignment -name VERILOG_FILE rtl/video_timing.v
+# t1_opl.sv holds audio_gain (formerly rtl/audio_gain.sv) ahead of t1_opl
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/t1_opl.sv
+# HD647180X waits and refresh around the T80 (boards 5/6; PHASE7_HD64180_TIMING.md)
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/hd647180_bus.sv
+# Rally Bike SCU sprite engine (RallyBike c590890) with its sprite ROM in DDRAM (PLAN 0.11 spike)
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/scu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/scu_ddram.sv
+# DDRAM arbiter: screen_rotate (write-hold FIFO), Rally Bike SCU, save stream (Phase 7.1 step 3)
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ddram_arb.sv
+
+# Memory: rtl/mem from the Zero Wing core (Josh Bassett via Arcade-Rygar, modified by Erin Olafson and va7deo)
+set_global_assignment -name VERILOG_FILE rtl/mem/rom_controller.v
+set_global_assignment -name VERILOG_FILE rtl/mem/tile_cache.v
+set_global_assignment -name VERILOG_FILE rtl/mem/cache.v
+set_global_assignment -name VHDL_FILE rtl/mem/math.vhd
+set_global_assignment -name VHDL_FILE rtl/mem/segment.vhd
+set_global_assignment -name VHDL_FILE rtl/mem/download_buffer.vhd
+set_global_assignment -name VHDL_FILE rtl/mem/sdram.vhd
+set_global_assignment -name VHDL_FILE rtl/mem/dual_port_ram.vhd
+
+# Pause: JimmyStones/Pause_MiSTer v0002 (Jim Gregory, GPL-3.0), as modified by va7deo
+set_global_assignment -name VERILOG_FILE rtl/pause.v
+
+# Motorola 68000: https://github.com/ijor/fx68k @ 0602ee4627b10f301298f2673d826cdd6baa9327 (Jorge Cwik, GPL-3.0), unmodified
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/modules/fx68k/fx68k.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/modules/fx68k/fx68kAlu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/modules/fx68k/uaddrPla.sv
+
+# Zilog Z80 (T80, Daniel Wallner, MiSTer fixes): https://github.com/MiSTer-devel/NeoGeo_MiSTer rtl/cpu/T80
+# @ 90a8350c4e7fafb64067cf777b58a93bc7511fdc, unmodified
+set_global_assignment -name QIP_FILE rtl/modules/T80/T80.qip
+
+# Yamaha YM3812: https://github.com/gtaylormb/opl2_fpga_MiSTer @ 063fcb9731b47e06e40ebdae40e37d938a580151 (Greg Taylor, LGPL-3.0),
+# + accumulator line (va7deo/zerowing e0b04ee) + tremolo/vibrato patch incl. the phase_generator line (PLAN OPL2 steps c, d)
+# the boards' 3.5 MHz YM3812 clock: core-side package in place of the module's (PLAN OPL2 3, step d)
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_pkg.sv
+set_global_assignment -name VERILOG_FILE rtl/opl2_fpga_MiSTer/src/afifo.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/calc_envelope_shift.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/calc_phase_inc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/calc_rhythm_phase.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/cdc_vector_handshake_continuous.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/channels.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/clk_div.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/control_operators.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/dac_prep.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/edge_detector.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/envelope_generator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/host_if.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/ksl_add_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/leds.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/mem_simple_dual_port_async_read.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/mem_simple_dual_port.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/mem_single_bank_reset.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/mem_single_bank.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/operator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/opl2_exp_lut.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/opl2_fpga.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/opl2_log_sine_lut.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/phase_generator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/pipeline_sr.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/reset_sync.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/synchronizer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/timer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/timers.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/tremolo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/trick_sw_detection.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/opl2_fpga_MiSTer/src/vibrato.sv
+
+# Demon's World (board 8): DemonsWorld_MiSTer 98522fd7 (local copy); cache renamed _dw, otherwise verbatim; video_timing folded into rtl/video_timing.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/dw/demonwld_ika32010_dsp.sv
+set_global_assignment -name VERILOG_FILE rtl/dw/cache_dw.v
+
+# TMS320C10: https://github.com/ika-musume/IKA32010 @ 51bc1f05a2a08a61c8815a9643d08a42e99779c6 (Raki, BSD-2-Clause), patched (PLAN 7.8 M3, 8 M4; README);
+# its disassembler is off unless IKA32010_DISASSEMBLY is defined
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/modules/IKA32010/src/IKA32010.sv

@@ -1,0 +1,53 @@
+db
+greybox_tmp
+incremental_db
+output_files
+simulation
+hc_output
+scaler
+hps_isw_handoff
+vip
+*_sim
+.qsys_edit
+PLLJ_PLLSPE_INFO.txt
+*.bak
+*.orig
+*.rej
+*.qdf
+*.rpt
+*.smsg
+*.summary
+*.done
+*.jdi
+*.pin
+*.sof
+*.qws
+*.ppf
+*.ddb
+build_id.v
+c5_pin_model_dump.txt
+*.sopcinfo
+*.csv
+*.f
+*.cmp
+*.sip
+*.spd
+*.bsf
+*~
+*.xml
+*_netlist
+*.cdf
+**/.DS_Store
+# Toaplan1: build-script leftovers (rebuildable)
+build.log
+*.qsf.pre
+.last_fit_seconds
+# not needed to build: board photos, DIP artwork, logic captures and schematics from the original cores
+doc/
+# module notes; their LICENSE/COPYING texts stay (required to redistribute them)
+rtl/modules/*/README.md
+rtl/modules/fx68k/fx68k.txt
+rtl/opl2_fpga_MiSTer/README.md
+# releases ship: the MRAs and the RBF
+!releases/
+!releases/**
